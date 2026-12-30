@@ -1,0 +1,455 @@
+{# Reusable macro rendering crisp inline SVG weather icons based on WMO code keys #}
+{% macro weather_icon(icon_name, size_class='icon-md') -%}
+<svg class="weather-svg {{ size_class }} icon-{{ icon_name }}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  {%- if icon_name == 'clear' -%}
+    <circle cx="32" cy="32" r="14" fill="url(#sunGrad)" />
+    <g stroke="#FFD166" stroke-width="3.2" stroke-linecap="round">
+      <line x1="32" y1="7" x2="32" y2="12" />
+      <line x1="32" y1="52" x2="32" y2="57" />
+      <line x1="7" y1="32" x2="12" y2="32" />
+      <line x1="52" y1="32" x2="57" y2="32" />
+      <line x1="14.3" y1="14.3" x2="17.9" y2="17.9" />
+      <line x1="46.1" y1="46.1" x2="49.7" y2="49.7" />
+      <line x1="49.7" y1="14.3" x2="46.1" y2="17.9" />
+      <line x1="17.9" y1="46.1" x2="14.3" y2="49.7" />
+    </g>
+  {%- elif icon_name == 'clear-night' -%}
+    <path d="M40.5 14.5C31.4 16 24.5 23.9 24.5 33.4C24.5 44 33.1 52.5 43.6 52.5C47.5 52.5 51.1 51.3 54.1 49.3C50.9 54.1 45.4 57.2 39.2 57.2C29.1 57.2 21 49.1 21 39C21 29.7 27.9 22 36.8 20.9L40.5 14.5Z" fill="url(#moonGrad)" transform="translate(-5, -3) scale(1.03)" />
+    <path d="M46 16L47.3 19.7L51 21L47.3 22.3L46 26L44.7 22.3L41 21L44.7 19.7L46 16Z" fill="#FEF3C7" />
+    <circle cx="53" cy="31" r="1.8" fill="#FEF3C7" opacity="0.85" />
+    <circle cx="17" cy="20" r="1.6" fill="#E0E7FF" opacity="0.7" />
+  {%- elif icon_name == 'mainly-clear' -%}
+    <circle cx="38" cy="22" r="10" fill="url(#sunGrad)" />
+    <g stroke="#FFD166" stroke-width="2.4" stroke-linecap="round">
+      <line x1="38" y1="7" x2="38" y2="9.5" />
+      <line x1="53" y1="22" x2="50.5" y2="22" />
+      <line x1="48.5" y1="11.5" x2="46.8" y2="13.2" />
+      <line x1="27.5" y1="11.5" x2="29.2" y2="13.2" />
+    </g>
+    <path d="M18 46H43C47.4 46 51 42.4 51 38C51 33.9 47.9 30.5 43.9 30.1C42.5 25.4 38.1 22 33 22C26.7 22 21.6 27.1 21.6 33.4C21.6 33.6 21.6 33.8 21.6 34C17.4 34.4 14 37.9 14 42.2C14 44.3 15.8 46 18 46Z" fill="url(#cloudGradLight)" />
+  {%- elif icon_name == 'mainly-clear-night' -%}
+    <path d="M41 12C35.5 13 31.3 17.8 31.3 23.6C31.3 27.3 33 30.6 35.7 32.7C38.7 34.9 42.8 35.6 46.6 34.1C45.3 36.2 43.4 37.9 41.1 38.9C33.6 42.1 24.9 37 24.9 28.4C24.9 21.4 29.8 15.4 36.5 13.8L41 12Z" fill="url(#moonGrad)" transform="translate(4, -3) scale(0.9)" />
+    <circle cx="51" cy="17" r="1.6" fill="#FEF3C7" />
+    <path d="M18 46H43C47.4 46 51 42.4 51 38C51 33.9 47.9 30.5 43.9 30.1C42.5 25.4 38.1 22 33 22C26.7 22 21.6 27.1 21.6 33.4C21.6 33.6 21.6 33.8 21.6 34C17.4 34.4 14 37.9 14 42.2C14 44.3 15.8 46 18 46Z" fill="url(#cloudGradNight)" />
+  {%- elif icon_name == 'partly-cloudy' -%}
+    <circle cx="23" cy="24" r="10.5" fill="url(#sunGrad)" />
+    <g stroke="#FFD166" stroke-width="2.4" stroke-linecap="round">
+      <line x1="23" y1="8" x2="23" y2="10.8" />
+      <line x1="7.5" y1="24" x2="10.3" y2="24" />
+      <line x1="12" y1="13" x2="14" y2="15" />
+      <line x1="34" y1="13" x2="32" y2="15" />
+    </g>
+    <path d="M19 49H46C50.4 49 54 45.4 54 41C54 36.8 50.8 33.4 46.7 33C45.3 27.8 40.6 24 35 24C28.4 24 23 29.4 23 36C23 36.2 23 36.4 23 36.6C18.5 37 15 40.8 15 45.4C15 47.4 16.8 49 19 49Z" fill="url(#cloudGradLight)" />
+  {%- elif icon_name == 'partly-cloudy-night' -%}
+    <path d="M27 11C21.5 12 17.5 16.8 17.5 22.5C17.5 28.9 22.7 34.1 29.1 34.1C31.5 34.1 33.7 33.4 35.5 32.2C33.3 35.2 29.8 37.1 25.8 37.1C19.1 37.1 13.7 31.7 13.7 25C13.7 18.8 18.4 13.7 24.4 13L27 11Z" fill="url(#moonGrad)" transform="translate(-2, -1)" />
+    <circle cx="48" cy="16" r="1.6" fill="#FEF3C7" />
+    <path d="M19 49H46C50.4 49 54 45.4 54 41C54 36.8 50.8 33.4 46.7 33C45.3 27.8 40.6 24 35 24C28.4 24 23 29.4 23 36C23 36.2 23 36.4 23 36.6C18.5 37 15 40.8 15 45.4C15 47.4 16.8 49 19 49Z" fill="url(#cloudGradNight)" />
+  {%- elif icon_name == 'overcast' -%}
+    <path d="M25 36H49C52.9 36 56 32.9 56 29C56 25.3 53.2 22.3 49.6 22C48.4 17.4 44.2 14 39.2 14C33.3 14 28.5 18.8 28.5 24.7C24.3 25.2 21 28.7 21 33C21 34.7 22.8 36 25 36Z" fill="#CBD5E1" opacity="0.65" />
+    <path d="M14 49H45C49.4 49 53 45.4 53 41C53 36.8 49.8 33.3 45.7 33C44.2 27.8 39.5 24 33.9 24C27.2 24 21.8 29.4 21.8 36.1C16.9 36.5 13 40.6 13 45.6C13 47.5 13.4 49 14 49Z" fill="url(#cloudGradOvercast)" />
+  {%- elif icon_name == 'fog' -%}
+    <path d="M17 37H46C50.1 37 53.5 33.6 53.5 29.5C53.5 25.6 50.5 22.4 46.7 22.1C45.3 17.4 40.9 14 35.7 14C29.4 14 24.3 19.1 24.3 25.4C20.2 25.8 17 29.2 17 33.3C17 35.4 17 37 17 37Z" fill="url(#cloudGradOvercast)" />
+    <g stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round">
+      <line x1="12" y1="44" x2="44" y2="44" opacity="0.9" />
+      <line x1="20" y1="50.5" x2="52" y2="50.5" opacity="0.7" />
+      <line x1="15" y1="56.5" x2="40" y2="56.5" opacity="0.5" />
+    </g>
+  {%- elif icon_name == 'drizzle' -%}
+    <path d="M16 40H46C50.4 40 54 36.4 54 32C54 27.8 50.8 24.3 46.7 24C45.2 18.8 40.5 15 34.9 15C28.2 15 22.8 20.4 22.8 27.1C17.9 27.5 14 31.6 14 36.6C14 38.5 14.9 40 16 40Z" fill="url(#cloudGradOvercast)" />
+    <g fill="#7DD3FC">
+      <circle cx="22" cy="48" r="2.2" />
+      <circle cx="32" cy="52" r="2.2" />
+      <circle cx="42" cy="48" r="2.2" />
+      <circle cx="27" cy="57" r="1.8" opacity="0.8" />
+      <circle cx="37" cy="57" r="1.8" opacity="0.8" />
+    </g>
+  {%- elif icon_name == 'rain' -%}
+    <path d="M16 39H46C50.4 39 54 35.4 54 31C54 26.8 50.8 23.3 46.7 23C45.2 17.8 40.5 14 34.9 14C28.2 14 22.8 19.4 22.8 26.1C17.9 26.5 14 30.6 14 35.6C14 37.5 14.9 39 16 39Z" fill="url(#cloudGradDark)" />
+    <g stroke="#60A5FA" stroke-width="3.2" stroke-linecap="round">
+      <line x1="22" y1="45" x2="18.5" y2="54" />
+      <line x1="33" y1="45" x2="29.5" y2="56" />
+      <line x1="44" y1="45" x2="40.5" y2="54" />
+    </g>
+  {%- elif icon_name == 'snow' -%}
+    <path d="M16 39H46C50.4 39 54 35.4 54 31C54 26.8 50.8 23.3 46.7 23C45.2 17.8 40.5 14 34.9 14C28.2 14 22.8 19.4 22.8 26.1C17.9 26.5 14 30.6 14 35.6C14 37.5 14.9 39 16 39Z" fill="url(#cloudGradLight)" />
+    <g fill="#F0F9FF">
+      <circle cx="22" cy="48" r="2.7" />
+      <circle cx="32" cy="53" r="2.8" />
+      <circle cx="42" cy="48" r="2.7" />
+      <circle cx="27" cy="44" r="1.9" opacity="0.8" />
+      <circle cx="37" cy="44" r="1.9" opacity="0.8" />
+    </g>
+  {%- elif icon_name == 'thunderstorm' -%}
+    <path d="M16 38H46C50.4 38 54 34.4 54 30C54 25.8 50.8 22.3 46.7 22C45.2 16.8 40.5 13 34.9 13C28.2 13 22.8 18.4 22.8 25.1C17.9 25.5 14 29.6 14 34.6C14 36.5 14.9 38 16 38Z" fill="url(#cloudGradStorm)" />
+    <path d="M35 35L26 48H33L30 59L43 44H35.5L38.5 35H35Z" fill="#FBBF24" />
+    <line x1="20" y1="45" x2="17.5" y2="52" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="46" y1="45" x2="43.5" y2="52" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" />
+  {%- else -%}
+    <circle cx="23" cy="24" r="10" fill="url(#sunGrad)" />
+    <path d="M19 48H46C50.4 48 54 44.4 54 40C54 35.8 50.8 32.4 46.7 32C45.3 26.8 40.6 23 35 23C28.4 23 23 28.4 23 35C18.5 35.4 15 39.2 15 43.8C15 46 16.8 48 19 48Z" fill="url(#cloudGradLight)" />
+  {%- endif -%}
+</svg>
+{%- endmacro %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if weather %}{{ weather.location.name }} Weather ({{ weather.current.temperature }}°C) — {% endif %}Weather Information Website</title>
+  <meta name="description" content="Check live weather, hourly forecast, and 7-day forecast for any city worldwide using free Open-Meteo APIs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="theme-{{ theme }}">
+  {# Shared SVG gradients defined once for crisp icon shading #}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="sunGrad" x1="18" y1="14" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFE066" />
+        <stop offset="100%" stop-color="#F59E0B" />
+      </linearGradient>
+      <linearGradient id="moonGrad" x1="20" y1="14" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FEF9C3" />
+        <stop offset="100%" stop-color="#CBD5E1" />
+      </linearGradient>
+      <linearGradient id="cloudGradLight" x1="16" y1="22" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="100%" stop-color="#DBEAFE" />
+      </linearGradient>
+      <linearGradient id="cloudGradNight" x1="16" y1="22" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#E2E8F0" />
+        <stop offset="100%" stop-color="#94A3B8" />
+      </linearGradient>
+      <linearGradient id="cloudGradOvercast" x1="16" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#E2E8F0" />
+        <stop offset="100%" stop-color="#94A3B8" />
+      </linearGradient>
+      <linearGradient id="cloudGradDark" x1="16" y1="14" x2="52" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#CBD5E1" />
+        <stop offset="100%" stop-color="#64748B" />
+      </linearGradient>
+      <linearGradient id="cloudGradStorm" x1="16" y1="13" x2="52" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#94A3B8" />
+        <stop offset="100%" stop-color="#475569" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Subtle atmospheric background orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Loading Overlay shown while fetching live weather data -->
+  <div id="loading-overlay" class="loading-overlay" hidden aria-hidden="true" role="status" aria-live="polite">
+    <div class="loading-card glass-card">
+      <div class="spinner"></div>
+      <p class="loading-title">Fetching live weather...</p>
+      <p class="loading-subtitle">Querying Open-Meteo Forecast API</p>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Top Brand Header -->
+    <header class="site-header">
+      <a href="{{ url_for('index') }}" class="brand" aria-label="Weather Information Website Home">
+        <span class="brand-icon">
+          {{ weather_icon('partly-cloudy', 'icon-sm') }}
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Weather Information</span>
+          <span class="brand-tag">Live Global Forecast</span>
+        </span>
+      </a>
+
+      {% if weather %}
+        <!-- Compact Search Bar when viewing a city's forecast -->
+        <form class="search-form search-form-header js-search-form" method="get" action="{{ url_for('index') }}" novalidate>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
+            </svg>
+            <input
+              type="text"
+              name="city"
+              class="search-input"
+              value="{{ city_query }}"
+              placeholder="Search another city..."
+              autocomplete="off"
+              aria-label="City name"
+            />
+            <button type="button" class="clear-btn" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+      {% endif %}
+    </header>
+
+    <main class="main-content">
+      <!-- Client-side validation message (empty search guard) -->
+      <div id="client-error" class="alert-banner" hidden role="alert">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="8" x2="12" y2="12.5" stroke-linecap="round" />
+          <circle cx="12" cy="16" r="0.8" fill="currentColor" />
+        </svg>
+        <span id="client-error-text"></span>
+      </div>
+
+      {% if error %}
+        <!-- Server-side Error Banner (invalid city, timeout, API failure) -->
+        <div class="alert-banner" role="alert">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="12.5" stroke-linecap="round" />
+            <circle cx="12" cy="16" r="0.8" fill="currentColor" />
+          </svg>
+          <span>{{ error }}</span>
+        </div>
+      {% endif %}
+
+      {% if not weather %}
+        <!-- Clean Welcome / Search Screen -->
+        <section class="welcome-section glass-card fade-in">
+          <div class="welcome-emblem">
+            {{ weather_icon('partly-cloudy', 'icon-xl float-anim') }}
+          </div>
+          <h1 class="welcome-title">Check live weather anywhere in the world</h1>
+          <p class="welcome-subtitle">
+            Search any city to view real-time conditions, hourly rain chances, and a detailed 7-day forecast in Celsius.
+          </p>
+
+          <form class="search-form search-form-hero js-search-form" method="get" action="{{ url_for('index') }}" novalidate>
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
+              </svg>
+              <input
+                type="text"
+                name="city"
+                class="search-input"
+                value="{{ city_query }}"
+                placeholder="Enter a city name (e.g. Mumbai, London, Tokyo)..."
+                autocomplete="off"
+                aria-label="City name"
+                autofocus
+              />
+              <button type="button" class="clear-btn" aria-label="Clear search" hidden>&times;</button>
+            </div>
+            <button type="submit" class="search-btn">Get Weather</button>
+          </form>
+
+          <div class="quick-cities">
+            <span class="quick-label">Try a popular city:</span>
+            <div class="chip-list">
+              {% for sample in suggested_cities %}
+                <a href="{{ url_for('index', city=sample) }}" class="city-chip js-city-link">{{ sample }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% else %}
+        <!-- Current Weather Hero Card -->
+        <section class="hero-card glass-card fade-in">
+          <div class="hero-left">
+            <div class="location-heading">
+              <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z" />
+                <circle cx="12" cy="10" r="2.3" />
+              </svg>
+              <div>
+                <h1 class="city-name">{{ weather.location.name }}</h1>
+                <p class="location-meta">
+                  {% if weather.location.region %}{{ weather.location.region }}, {% endif %}{{ weather.location.country }}
+                  <span class="meta-dot">&bull;</span>
+                  {{ weather.location.latitude }}°, {{ weather.location.longitude }}°
+                </p>
+              </div>
+            </div>
+
+            <p class="local-time">
+              {{ weather.current.local_time }}
+              {% if weather.current.timezone %}
+                <span class="tz-pill">{{ weather.current.timezone }}</span>
+              {% endif %}
+            </p>
+
+            <div class="temp-block">
+              <div class="current-temp">{{ weather.current.temperature }}<span class="temp-unit">°C</span></div>
+              <div class="condition-stack">
+                <p class="condition-label">{{ weather.current.condition }}</p>
+                {% if weather.daily %}
+                  <p class="high-low">
+                    H: <strong>{{ weather.daily[0].temp_max }}°</strong>
+                    &nbsp;&bull;&nbsp;
+                    L: <strong>{{ weather.daily[0].temp_min }}°</strong>
+                  </p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-icon-wrap float-anim">
+              {{ weather_icon(weather.current.icon, 'icon-hero') }}
+            </div>
+            <span class="day-badge">
+              {{ 'Daytime' if weather.current.is_day else 'Nighttime' }}
+            </span>
+          </div>
+        </section>
+
+        <!-- Current Weather Metrics Grid -->
+        <section class="metrics-grid" aria-label="Current weather details">
+          <article class="metric-card glass-card fade-in delay-1">
+            <div class="metric-header">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z" />
+              </svg>
+              <span>Feels Like</span>
+            </div>
+            <p class="metric-value">{{ weather.current.feels_like }}°C</p>
+            <p class="metric-note">Apparent temperature</p>
+          </article>
+
+          <article class="metric-card glass-card fade-in delay-2">
+            <div class="metric-header">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M12 3.5S6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 3.5 12 3.5z" />
+              </svg>
+              <span>Humidity</span>
+            </div>
+            <p class="metric-value">{{ weather.current.humidity }}%</p>
+            <p class="metric-note">Relative humidity</p>
+          </article>
+
+          <article class="metric-card glass-card fade-in delay-3">
+            <div class="metric-header">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M3 9h11.5a2.5 2.5 0 1 0-2.5-2.5" stroke-linecap="round" />
+                <path d="M3 13h15a2.5 2.5 0 1 1-2.5 2.5" stroke-linecap="round" />
+                <path d="M3 17h7.5" stroke-linecap="round" />
+              </svg>
+              <span>Wind Speed</span>
+            </div>
+            <p class="metric-value">{{ weather.current.wind_speed }} <span class="metric-unit">km/h</span></p>
+            <p class="metric-note">Measured at 10 m height</p>
+          </article>
+
+          <article class="metric-card glass-card fade-in delay-4">
+            <div class="metric-header">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M7 14h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 7.5 3.5 3.5 0 0 0 7 14z" />
+                <line x1="9" y1="18" x2="8" y2="21" stroke-linecap="round" />
+                <line x1="13" y1="18" x2="12" y2="21" stroke-linecap="round" />
+                <line x1="17" y1="18" x2="16" y2="21" stroke-linecap="round" />
+              </svg>
+              <span>Precipitation</span>
+            </div>
+            <p class="metric-value">{{ weather.current.precipitation }} <span class="metric-unit">mm</span></p>
+            <p class="metric-note">Current rainfall / snow</p>
+          </article>
+        </section>
+
+        <!-- Hourly Forecast (Next 24 Hours) -->
+        {% if weather.hourly %}
+          <section class="panel-card glass-card fade-in delay-2" aria-labelledby="hourly-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="hourly-heading" class="panel-title">Hourly Forecast</h2>
+                <p class="panel-subtitle">Next 24 hours &bull; local time</p>
+              </div>
+              <div class="scroll-controls" aria-label="Scroll hourly forecast">
+                <button type="button" class="scroll-btn" id="hourly-prev" aria-label="Scroll left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
+                <button type="button" class="scroll-btn" id="hourly-next" aria-label="Scroll right">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hourly-strip" id="hourly-strip">
+              {% for hour in weather.hourly %}
+                <div class="hourly-item {% if hour.is_now %}is-now{% endif %}" title="{{ hour.condition }}">
+                  <span class="hourly-time">{{ hour.time }}</span>
+                  <div class="hourly-icon">
+                    {{ weather_icon(hour.icon, 'icon-sm') }}
+                  </div>
+                  <span class="hourly-precip {% if hour.precip_prob > 0 %}has-rain{% endif %}">
+                    <svg class="drop-mini" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M8 2S3.5 7.2 3.5 10.2a4.5 4.5 0 0 0 9 0C12.5 7.2 8 2 8 2z" />
+                    </svg>
+                    {{ hour.precip_prob }}%
+                  </span>
+                  <span class="hourly-temp">{{ hour.temperature }}°</span>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        <!-- 7-Day Forecast -->
+        {% if weather.daily %}
+          <section class="panel-card glass-card fade-in delay-3" aria-labelledby="daily-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="daily-heading" class="panel-title">7-Day Forecast</h2>
+                <p class="panel-subtitle">Daily condition, minimum &amp; maximum temperature</p>
+              </div>
+            </div>
+
+            <ul class="daily-list">
+              {% for day in weather.daily %}
+                <li class="daily-row {% if loop.first %}is-today{% endif %}">
+                  <div class="daily-day">
+                    <span class="day-name">{{ day.day }}</span>
+                    <span class="day-date">{{ day.date }}</span>
+                  </div>
+
+                  <div class="daily-condition">
+                    {{ weather_icon(day.icon, 'icon-sm') }}
+                    <span class="daily-cond-text">{{ day.condition }}</span>
+                  </div>
+
+                  <div class="daily-temps">
+                    <span class="temp-min">{{ day.temp_min }}°</span>
+                    <div class="temp-bar-track" aria-hidden="true">
+                      <span
+                        class="temp-bar-fill"
+                        style="left: {{ day.bar_left }}%; width: {{ day.bar_width }}%;"
+                      ></span>
+                    </div>
+                    <span class="temp-max">{{ day.temp_max }}°</span>
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endif %}
+    </main>
+
+    <!-- Footer with required Open-Meteo Attribution -->
+    <footer class="site-footer">
+      <p>
+        Weather data provided by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        (<a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Forecast API</a>
+        &amp;
+        <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Geocoding API</a>).
+        Built with Python Flask &bull; Free &amp; open weather data.
+      </p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
